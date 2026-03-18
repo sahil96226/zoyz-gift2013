@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zoya 💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+#content { display: none; }
+
+h1 {
+  font-size: 40px;
+  margin-top: 20px;
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#message {
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 Password Screen -->
+<div id="lock">
+  <h2>Enter Secret Password 🔐</h2>
+  <input type="password" id="password">
+  <br><br>
+  <button onclick="checkPassword()">Unlock 💖</button>
+</div>
+
+<!-- 💖 Main Content -->
+<div id="content">
+  <h1 id="typing"></h1>
+  <img src="zoya.jpg">
+  
+  <br>
+  <button onclick="love()">Do you love me? 😏</button>
+  <div id="message"></div>
+
+  <!-- 🎶 Song -->
+  <iframe width="0" height="0"
+    src="https://www.youtube.com/embed/8ZxK9r1qSgk?autoplay=1&loop=1&playlist=8ZxK9r1qSgk">
+  </iframe>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// 🔐 Password
+function checkPassword() {
+  let pass = document.getElementById("password").value;
+  if(pass === "zoya123") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    startHearts();
+    startTyping();
+    startFireworks();
+  } else {
+    alert("Wrong Password 😢");
+  }
+}
+
+// 💖 Hearts
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*20 + 10 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+// ✨ Typing Animation
+function startTyping() {
+  let text = "I Love You Zoya 💖";
+  let i = 0;
+  let speed = 100;
+
+  function type() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// 😏 Love Button
+function love() {
+  document.getElementById("message").innerHTML = "I know you love me 😘💖";
+}
+
+// 🎆 Fireworks
+function startFireworks() {
+  let canvas = document.getElementById("fireworks");
+  let ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height / 2;
+
+    for(let i=0;i<50;i++){
+      particles.push({
+        x: x,
+        y: y,
+        dx: (Math.random()-0.5)*5,
+        dy: (Math.random()-0.5)*5,
+        life: 100
+      });
+    }
+  }
+
+  function update() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+      p.x += p.dx;
+      p.y += p.dy;
+      p.life--;
+
+      ctx.fillStyle = "yellow";
+      ctx.fillRect(p.x,p.y,2,2);
+
+      if(p.life <= 0) particles.splice(i,1);
+    });
+  }
+
+  setInterval(createFirework, 1000);
+  setInterval(update, 30);
+}
+</script>
+
+</body>
+</html>
